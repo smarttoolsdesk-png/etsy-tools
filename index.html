@@ -1,7 +1,32 @@
+Attachment pricing-calculator.html added.
+
+Skip to content
+Using Gmail with screen readers
+Google Workspace
+Close deals faster with built-in eSignatures
+Quickly send and collect digital signatures directly from PDFs and Google Docs. Plus, get 2TB of storage, AI-powered tools, and more.
+Conversations
+	
+	
+	
+me
+	
+(no subject)
+ 
+Attachment:index.html
+Attachment:pricing-calculator.html
+	
+	6:46 AM
+	
+0% of 15 GB used
+Terms · Privacy · Program Policies
+Last account activity: 3 minutes ago
+Details
+index.html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="VQjcinUsR-AiU17tVktmrlRv5YBLbRkRpd4ZSETSAzw" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Etsy Seller Profit &amp; Fee Calculator (2026)</title>
@@ -21,6 +46,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,
 .wrap{max-width:880px;margin:0 auto;padding:32px 18px 64px}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
 h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.01em}
+.nav{display:flex;gap:20px;margin-bottom:24px;font-size:.9rem}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a[aria-current]{color:var(--ink);font-weight:600}
+select{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px}
 .sub{color:var(--muted);margin:.6rem 0 1.6rem;max-width:56ch}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media (max-width:720px){.grid{grid-template-columns:1fr}}
@@ -64,27 +93,29 @@ article li{margin-bottom:8px}
 </style>
 </head>
 <body>
-  <div style="text-align:center; padding:12px; background:#f4f4;"><a href="index.html">Fee Calculator</a> | <a href="pricing-calculator.html">Reverse Pricing Calculator</a></div>
 <main class="wrap">
+  <nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Fee Calculator</a><a href="pricing-calculator.html">Pricing Calculator</a></nav>
   <header>
     <h1>Etsy Seller Profit &amp; Fee Calculator (2026)</h1>
-    <p class="sub">Enter your numbers to see exactly what Etsy takes and what you keep from each sale.</p>
+    <p class="sub">Enter your numbers to see exactly what Etsy takes and what you keep from each order. Uses fees for US sellers.</p>
   </header>
 
   <section class="grid" aria-label="Calculator">
     <div class="panel">
-      <div class="field"><label for="price">Item Sale Price ($)</label>
+      <div class="field"><label for="price">Price per Item ($)</label>
         <div class="money"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="30.00"></div></div>
       <div class="field"><label for="shipIn">Shipping Charged to Buyer ($)</label>
         <div class="money"><span>$</span><input id="shipIn" type="number" inputmode="decimal" min="0" step="0.01" placeholder="5.00"></div></div>
-      <div class="field"><label for="cogs">Cost of Goods/Materials ($)</label>
+      <div class="field"><label for="cogs">Cost of Goods/Materials per Item ($)</label>
         <div class="money"><span>$</span><input id="cogs" type="number" inputmode="decimal" min="0" step="0.01" placeholder="8.00"></div></div>
       <div class="field"><label for="shipOut">Shipping Cost Paid by Seller ($)</label>
         <div class="money"><span>$</span><input id="shipOut" type="number" inputmode="decimal" min="0" step="0.01" placeholder="4.50"></div></div>
-      <label class="toggle" for="ads">
-        <span><b>Offsite Ads Fee (15%)</b><small>Applies when the sale comes from an Etsy ad</small></span>
-        <input id="ads" type="checkbox"><span class="sw" aria-hidden="true"></span>
-      </label>
+      <div class="field"><label for="qty">Quantity in order</label>
+        <div class="money"><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1" style="padding-left:14px"></div></div>
+      <div class="field"><label for="tax">Sales tax rate (%, optional)</label>
+        <div class="money"><input id="tax" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" style="padding-left:14px"></div></div>
+      <div class="field"><label for="ads">Offsite Ads fee (max $100 per order)</label>
+        <select id="ads"><option value="0">Not from an Offsite Ad</option><option value="0.15">15% (under $10k sales in 365 days)</option><option value="0.12">12% ($10k+ sales in 365 days)</option></select></div>
     </div>
 
     <div class="panel" aria-live="polite">
@@ -98,7 +129,7 @@ article li{margin-bottom:8px}
       <div class="row sm" style="--c:var(--fee)"><span>Listing fee</span><span class="v" id="fList">$0.00</span></div>
       <div class="row sm" style="--c:var(--fee)"><span>Transaction fee (6.5%)</span><span class="v" id="fTrans">$0.00</span></div>
       <div class="row sm" style="--c:var(--fee)"><span>Payment processing (3% + $0.25)</span><span class="v" id="fPay">$0.00</span></div>
-      <div class="row sm" style="--c:var(--fee)"><span>Offsite Ads (15%)</span><span class="v" id="fAds">$0.00</span></div>
+      <div class="row sm" style="--c:var(--fee)"><span>Offsite Ads</span><span class="v" id="fAds">$0.00</span></div>
       <div class="row" style="--c:var(--cost)"><span class="n">Your costs (goods + shipping)</span><span class="v" id="costs">$0.00</span></div>
       <div class="bar" id="bar" aria-hidden="true"></div>
       <div class="legend"><span style="--c:var(--cost)">Costs</span><span style="--c:var(--fee)">Etsy fees</span><span style="--c:var(--good)">Profit</span></div>
@@ -110,8 +141,8 @@ article li{margin-bottom:8px}
     <p>Every Etsy sale carries several separate charges, and together they take a bigger bite than many new sellers expect. For US sellers, the standard fees are a $0.20 listing fee, a 6.5% transaction fee, and payment processing of 3% plus $0.25. This Etsy fee calculator adds them up so you can see your real profit before you set a price.</p>
 
     <h3>The fees, step by step</h3>
-    <p>The listing fee is charged when you publish a listing and again each time it sells. The transaction fee is 6.5% of the item price plus the shipping you charge, so offering "free shipping" doesn't avoid it; the cost simply moves into your price. Payment processing is 3% of the order total, including shipping, plus a flat $0.25.</p>
-    <p>If a sale comes from an Etsy-run ad on Google or Meta, you also pay the 15% Offsite Ads fee on the order total. For a $30 item with $5 shipping, the order total is $35, and the standard fees come to about $3.78 before any ad fee.</p>
+    <p>The listing fee is charged when you publish a listing and again each time it sells. The transaction fee is 6.5% of the item price plus the shipping you charge, so offering "free shipping" doesn't avoid it; the cost simply moves into your price. Payment processing is 3% of the order total, including shipping and sales tax, plus a flat $0.25.</p>
+    <p>If a sale comes from an Etsy-run ad on Google or Meta, you also pay an Offsite Ads fee on the order total: 15%, or 12% for shops with $10,000+ in sales over 365 days, capped at $100 per order. For a $30 item with $5 shipping, the order total is $35, and the standard fees come to about $3.78 before any ad fee.</p>
 
     <h3>Tips to improve your profit margin</h3>
     <ul>
@@ -119,7 +150,7 @@ article li{margin-bottom:8px}
       <li><b>Know your true shipping cost.</b> Use discounted Etsy shipping labels and right-sized packaging to avoid overpaying.</li>
       <li><b>Lower material costs.</b> Buy supplies in bulk and compare suppliers every few months.</li>
       <li><b>Encourage larger orders.</b> Bundles and "buy two" offers spread the fixed $0.45 across more revenue.</li>
-      <li><b>Test the ad math.</b> Switch on the Offsite Ads toggle to confirm a thin-margin item still earns money at 15%.</li>
+      <li><b>Test the ad math.</b> Select your Offsite Ads rate to confirm a thin-margin item still earns money.</li>
       <li><b>Review monthly.</b> Retire low-margin listings and promote your best performers.</li>
     </ul>
     <p class="note">Fee rates can change and vary by region. Always confirm current rates on Etsy's official fee page. This tool provides estimates only.</p>
@@ -135,16 +166,16 @@ article li{margin-bottom:8px}
 
   function calc(){
     var price = val('price'), shipIn = val('shipIn'), cogs = val('cogs'), shipOut = val('shipOut');
-    var ads = $('ads').checked;
-    var revenue = price + shipIn;
+    var ads = +$('ads').value, qty = Math.max(1, Math.floor(val('qty'))), tax = val('tax') / 100;
+    var revenue = price * qty + shipIn;
     var active = revenue > 0;
 
-    var fList  = active ? 0.20 : 0;
+    var fList  = active ? 0.20 * qty : 0;
     var fTrans = revenue * 0.065;
-    var fPay   = active ? revenue * 0.03 + 0.25 : 0;
-    var fAds   = ads ? revenue * 0.15 : 0;
+    var fPay   = active ? revenue * (1 + tax) * 0.03 + 0.25 : 0;
+    var fAds   = Math.min(revenue * ads, 100);
     var fees   = fList + fTrans + fPay + fAds;
-    var costs  = cogs + shipOut;
+    var costs  = cogs * qty + shipOut;
     var profit = revenue - fees - costs;
     var margin = revenue > 0 ? profit / revenue * 100 : 0;
 
@@ -173,7 +204,7 @@ article li{margin-bottom:8px}
       '<i style="width:'+p(profit)+';background:var(--good)"></i>';
   }
 
-  ['price','shipIn','cogs','shipOut','ads'].forEach(function(id){
+  ['price','shipIn','cogs','shipOut','qty','tax','ads'].forEach(function(id){
     $(id).addEventListener('input', calc);
     $(id).addEventListener('change', calc);
   });
@@ -182,3 +213,5 @@ article li{margin-bottom:8px}
 </script>
 </body>
 </html>
+
+Displaying index.html.
