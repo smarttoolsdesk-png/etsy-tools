@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etsy Break-Even ROAS & Ad Profit Calculator (2026–2027)</title>
+<meta name="description" content="Free Etsy break-even ROAS calculator for 2026–2027. Calculate profit after Etsy fees, profit margin, break-even ROAS and your maximum cost per click.">
+<style>
+:root{--accent:#f1641e;--text:#222;--muted:#666;--line:#e6e6e6;--bg:#fafafa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:auto;padding:40px 16px}
+header{text-align:center;margin-bottom:28px}
+h1{font-size:clamp(1.5rem,4vw,2rem);line-height:1.25;margin:0 0 8px}
+header p{color:var(--muted);margin:0}
+.card,article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:.85rem;font-weight:600}
+input{width:100%;margin-top:6px;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:400;background:#fff}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+details{margin-top:18px}
+summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+details .grid{margin-top:12px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat span{display:block;font-size:.8rem;color:var(--muted)}
+.stat strong{font-size:1.55rem;font-variant-numeric:tabular-nums}
+.stat.hero{background:#fff5ef;border-color:#fbd5c2}
+.stat.hero strong{color:#c94e10}
+h2{font-size:1.15rem;margin:0 0 14px}
+.budget{margin-top:20px}
+#msg{margin:14px 0 0;font-size:.88rem;color:var(--muted)}
+#msg.bad{color:#b42318}
+article h2{margin:26px 0 6px}
+article h2:first-child{margin-top:0}
+article p{margin:0 0 10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Etsy Break-Even ROAS & Ad Profit Calculator</h1>
+  <p>Know your ad limits before you spend. Updated for 2026–2027.</p>
+</header>
+
+<section class="card">
+  <h2>Your numbers</h2>
+  <div class="grid">
+    <label>Item Sale Price ($)<input id="price" type="number" min="0" step="0.01" value="40" inputmode="decimal"></label>
+    <label>Cost of Goods ($)<input id="cogs" type="number" min="0" step="0.01" value="10" inputmode="decimal"></label>
+    <label>Shipping Cost, paid by you ($)<input id="ship" type="number" min="0" step="0.01" value="6" inputmode="decimal"></label>
+    <label>Daily Ad Budget ($)<input id="budget" type="number" min="0" step="0.01" value="10" inputmode="decimal"></label>
+  </div>
+  <details>
+    <summary>Etsy fee settings (US defaults)</summary>
+    <div class="grid">
+      <label>Transaction fee (%)<input id="txn" type="number" min="0" step="0.01" value="6.5"></label>
+      <label>Payment processing (%)<input id="pay" type="number" min="0" step="0.01" value="3"></label>
+      <label>Processing fixed fee ($)<input id="fixed" type="number" min="0" step="0.01" value="0.25"></label>
+      <label>Listing fee ($)<input id="list" type="number" min="0" step="0.01" value="0.20"></label>
+    </div>
+  </details>
+</section>
+
+<section class="card" aria-live="polite">
+  <h2>Results</h2>
+  <div class="grid">
+    <div class="stat"><span>Profit before ads</span><strong id="profit"></strong></div>
+    <div class="stat"><span>Profit margin</span><strong id="margin"></strong></div>
+    <div class="stat hero"><span>Break-even ROAS</span><strong id="roas"></strong></div>
+    <div class="stat hero"><span>Max CPC at 2% conversion</span><strong id="cpc"></strong></div>
+  </div>
+  <div class="budget">
+    <h2>With your daily budget</h2>
+    <div class="grid">
+      <div class="stat"><span>Etsy fees per order</span><strong id="fees"></strong></div>
+      <div class="stat"><span>Clicks/day at max CPC</span><strong id="clicks"></strong></div>
+      <div class="stat"><span>Orders/day to break even</span><strong id="orders"></strong></div>
+      <div class="stat"><span>Revenue/day to break even</span><strong id="revenue"></strong></div>
+    </div>
+  </div>
+  <p id="msg"></p>
+</section>
+
+<article>
+  <h2>What Is Break-Even ROAS on Etsy?</h2>
+  <p>Return on ad spend (ROAS) measures how much revenue you earn for every dollar spent on advertising. Your break-even ROAS is the point where the profit from your sales exactly covers your ad costs. Below it, your ads lose money. Above it, they make money.</p>
+
+  <h2>How to Calculate Break-Even ROAS</h2>
+  <p><strong>Break-Even ROAS = Sale Price ÷ Profit Before Ads</strong></p>
+  <p>Suppose you sell a candle for $40. It costs $10 to make and $6 to ship, and Etsy fees take about $4.25. Your profit before ads is $19.75, so your break-even ROAS is 2.03x. You need roughly $2.03 in sales for every $1 of ad spend just to avoid a loss.</p>
+
+  <h2>Include Every Etsy Fee</h2>
+  <p>Many sellers underestimate their break-even point by ignoring fees. US sellers typically pay a $0.20 listing fee, a 6.5% transaction fee, and payment processing of 3% plus $0.25. Rates vary by country and can change, so this calculator lets you edit each one.</p>
+
+  <h2>How to Find Your Maximum CPC</h2>
+  <p><strong>Max CPC = Profit Before Ads × Conversion Rate</strong></p>
+  <p>At a 2% conversion rate, you need about 50 clicks to get one sale. With $19.75 in profit, the most you can pay is roughly $0.39 per click. If your actual conversion rate is 1%, that ceiling drops by half.</p>
+
+  <h2>How to Improve Your Etsy Ad Profit</h2>
+  <p>Start by raising your conversion rate with sharper photos, clear sizing, and strong reviews. Increase average order value with bundles. Negotiate material costs and compare shipping options. Pause listings that spend consistently without sales.</p>
+
+  <h2>Etsy Ads vs. Offsite Ads</h2>
+  <p>Etsy Ads charges per click, making break-even CPC essential. Offsite Ads charges 12% or 15% only on attributed sales. Evaluate each channel separately so profitable campaigns do not hide losing ones.</p>
+</article>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const num = id => Math.max(0, parseFloat($(id).value) || 0);
+const money = n => (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+  const price = num("price"), budget = num("budget");
+  const fees = price ? price * (num("txn") + num("pay")) / 100 + num("fixed") + num("list") : 0;
+  const profit = Math.round((price - num("cogs") - num("ship") - fees) * 100) / 100;
+  const ok = price > 0 && profit > 0;
+  const cpc = profit * 0.02;
+  $("fees").textContent = money(fees);
+  $("profit").textContent = price ? money(profit) : "—";
+  $("margin").textContent = price ? (profit / price * 100).toFixed(1) + "%" : "—";
+  $("roas").textContent = ok ? (price / profit).toFixed(2) + "x" : "—";
+  $("cpc").textContent = ok ? money(Math.floor(cpc * 100 + 1e-7) / 100) : "—";
+  $("clicks").textContent = ok ? Math.floor(budget / cpc + 1e-7).toLocaleString("en-US") : "—";
+  $("orders").textContent = ok ? (budget / profit).toFixed(2) : "—";
+  $("revenue").textContent = ok ? money(budget * price / profit) : "—";
+  const m = $("msg");
+  m.className = price && !ok ? "bad" : "";
+  m.textContent = !price ? "Enter a sale price to see your results."
+    : !ok ? "This item has no profit before ads. Raise the price or cut costs before running ads."
+    : "Assumes one item per order with free shipping to the buyer. Excludes sales tax, refunds and Offsite Ads fees.";
+}
+document.addEventListener("input", calc);
+calc();
+</script>
+</body>
+</html>
