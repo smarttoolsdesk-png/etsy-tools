@@ -1,3 +1,29 @@
+Attachment pricing-calculator.html added.
+
+Skip to content
+Using Gmail with screen readers
+Google Workspace
+Close deals faster with built-in eSignatures
+Quickly send and collect digital signatures directly from PDFs and Google Docs. Plus, get 2TB of storage, AI-powered tools, and more.
+Conversations
+	
+	
+	
+me
+	
+(no subject)
+ 
+Attachment:index.html
+Attachment:pricing-calculator.html
+	
+	6:46 AM
+	
+0% of 15 GB used
+Terms · Privacy · Program Policies
+Last account activity: 3 minutes ago
+Details
+pricing-calculator.html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,6 +65,7 @@ h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0
 .money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .money input{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 14px 11px 28px}
 .money input:hover{border-color:var(--muted)}
+select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid var(--line);cursor:pointer}
 .toggle small{display:block;color:var(--muted);font-weight:400}
 .toggle b{font-weight:600;font-size:.9rem}
@@ -83,18 +110,17 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
 
 <main>
   <h1>Etsy reverse pricing calculator</h1>
-  <p class="lede">Start with the profit you want. We’ll work backwards through Etsy’s 2026 fees to the exact price you should list.</p>
+  <p class="lede">Start with the profit you want. We’ll work backwards through Etsy’s 2026 fees to the exact price you should list. Uses fees for US sellers.</p>
 
   <section class="calc">
     <div class="panel">
-      <div class="field"><label for="profit">Desired net profit</label><div class="money"><span>$</span><input id="profit" type="number" inputmode="decimal" min="0" step="0.01" value="15.00"></div></div>
-      <div class="field"><label for="cogs">Cost of goods</label><div class="money"><span>$</span><input id="cogs" type="number" inputmode="decimal" min="0" step="0.01" value="8.00"></div></div>
+      <div class="field"><label for="profit">Desired net profit per order</label><div class="money"><span>$</span><input id="profit" type="number" inputmode="decimal" min="0" step="0.01" value="15.00"></div></div>
+      <div class="field"><label for="cogs">Cost of goods per item</label><div class="money"><span>$</span><input id="cogs" type="number" inputmode="decimal" min="0" step="0.01" value="8.00"></div></div>
       <div class="field"><label for="shipCost">Shipping cost you pay</label><div class="money"><span>$</span><input id="shipCost" type="number" inputmode="decimal" min="0" step="0.01" value="5.00"></div></div>
       <div class="field"><label for="shipCharged">Shipping charged to buyer</label><div class="money"><span>$</span><input id="shipCharged" type="number" inputmode="decimal" min="0" step="0.01" value="4.00"></div></div>
-      <label class="toggle" for="ads">
-        <span><b>Offsite Ads (15%)</b><small>Include the fee on sales from ads Etsy runs for you</small></span>
-        <span class="switch"><input id="ads" type="checkbox"><i></i></span>
-      </label>
+      <div class="field"><label for="qty">Quantity in order</label><div class="money"><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1" style="padding-left:14px"></div></div>
+      <div class="field"><label for="tax">Sales tax rate (%, optional)</label><div class="money"><input id="tax" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" style="padding-left:14px"></div></div>
+      <div class="field"><label for="ads">Offsite Ads fee (max $100 per order)</label><select id="ads"><option value="0">Not from an Offsite Ad</option><option value="0.15">15% (under $10k sales in 365 days)</option><option value="0.12">12% ($10k+ sales in 365 days)</option></select></div>
     </div>
 
     <div class="panel result" aria-live="polite">
@@ -103,18 +129,18 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
       <p class="sub" id="sub"></p>
       <div class="warn" id="warn" hidden></div>
       <dl>
-        <div><dt>Item price</dt><dd id="r-item"></dd></div>
+        <div><dt>Price per item</dt><dd id="r-item"></dd></div>
         <div><dt>Shipping charged</dt><dd id="r-shipin"></dd></div>
         <div><dt>Order total</dt><dd id="r-total"></dd></div>
         <div><dt>Listing fee</dt><dd class="neg" id="r-list"></dd></div>
         <div><dt>Transaction fee (6.5%)</dt><dd class="neg" id="r-tx"></dd></div>
         <div><dt>Payment processing (3% + $0.25)</dt><dd class="neg" id="r-pay"></dd></div>
-        <div id="adsRow"><dt>Offsite Ads fee (15%)</dt><dd class="neg" id="r-ads"></dd></div>
+        <div id="adsRow"><dt>Offsite Ads fee</dt><dd class="neg" id="r-ads"></dd></div>
         <div><dt>Cost of goods</dt><dd class="neg" id="r-cogs"></dd></div>
         <div><dt>Shipping you pay</dt><dd class="neg" id="r-shipout"></dd></div>
         <div class="total"><dt>Net profit</dt><dd id="r-net"></dd></div>
       </dl>
-      <p class="note">Fees are applied to the full order total (item plus shipping). Sales tax is not included.</p>
+      <p class="note">Fees are applied to the full order total (item plus shipping). Sales tax only affects payment processing.</p>
     </div>
   </section>
 
@@ -122,9 +148,9 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
     <h2>How to price Etsy items for profit in 2026</h2>
     <p>Many sellers set a price by guessing, then discover that Etsy fees and shipping quietly consumed their margin. Reverse pricing fixes this by starting with the profit you want and working backwards to the price you need.</p>
     <h3>What Etsy charges</h3>
-    <p>Each sale carries a <code>$0.20</code> listing fee, a <code>6.5%</code> transaction fee, and payment processing of <code>3% + $0.25</code>. The percentage fees apply to the whole order, including the shipping you charge, which is why free or cheap shipping affects your margin. If a sale comes from an Offsite Ads click, Etsy takes another <code>15%</code> of the order total.</p>
+    <p>Each sale carries a <code>$0.20</code> listing fee, a <code>6.5%</code> transaction fee, and payment processing of <code>3% + $0.25</code>. The percentage fees apply to the whole order, including the shipping you charge, which is why free or cheap shipping affects your margin. If a sale comes from an Offsite Ads click, Etsy takes another <code>15%</code> of the order total (<code>12%</code> for shops with $10,000+ in sales over 365 days), capped at <code>$100</code> per order.</p>
     <h3>The formula</h3>
-    <p>Add your desired profit, cost of goods, shipping cost and the fixed <code>$0.45</code> in flat fees. Divide that by <code>1 − fee rate</code>, where the rate is 9.5% (or 24.5% with Offsite Ads). The result is the order total you need. Subtract the shipping you charge the buyer and you have your item price.</p>
+    <p>Add your desired profit, cost of goods, shipping cost and the flat fees (<code>$0.20</code> per item plus <code>$0.25</code> per order). Divide that by <code>1 − fee rate</code>, where the rate is 9.5% without sales tax, plus your Offsite Ads rate if it applies (once the ad fee hits $100, add $100 as a flat cost instead). The result is the order total you need. Subtract the shipping you charge the buyer and you have your item price.</p>
     <h3>Tips for protecting your margin</h3>
     <p>Include every real cost: materials, packaging, labels, your time and any supplies. Test both the Offsite Ads and non-ads results, because ads can turn a healthy sale into a thin one. Charging shipping that matches your actual postage keeps your price competitive without losing money. Revisit your numbers whenever supplier prices, postage rates or Etsy fees change, and round your final price to a clean figure like $24.99 only after confirming your profit still holds.</p>
     <p>Use the Pricing Calculator whenever you launch a new product, run a sale, or want to see how a different shipping strategy changes your price.</p>
@@ -134,20 +160,22 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
 
 <script>
 (function(){
-  var LISTING=0.20, TX=0.065, PAY=0.03, PAYFIXED=0.25, ADS=0.15;
+  var LISTING=0.20, TX=0.065, PAY=0.03, PAYFIXED=0.25;
   var $=function(id){return document.getElementById(id)};
-  var ids=["profit","cogs","shipCost","shipCharged","ads"];
+  var ids=["profit","cogs","shipCost","shipCharged","qty","tax","ads"];
   var usd=function(n){return (n<0?"-":"")+"$"+Math.abs(n).toFixed(2)};
   var val=function(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
 
   function calc(){
     var profit=val("profit"), cogs=val("cogs"), shipCost=val("shipCost"), shipIn=val("shipCharged");
-    var useAds=$("ads").checked;
-    var rate=TX+PAY+(useAds?ADS:0);
+    var adRate=+$("ads").value, useAds=adRate>0, qty=Math.max(1,Math.floor(val("qty"))), payRate=PAY*(1+val("tax")/100);
+    cogs*=qty;
+    var rate=TX+payRate, need=profit+cogs+shipCost+LISTING*qty+PAYFIXED;
 
     // Required order total T: T*(1-rate) - listing - 0.25 - cogs - shipCost = profit
-    var total=(profit+cogs+shipCost+LISTING+PAYFIXED)/(1-rate);
-    var item=total-shipIn;
+    var total=need/(1-rate-adRate);
+    if(total*adRate>100) total=(need+100)/(1-rate);
+    var item=(total-shipIn)/qty;
     var warn=$("warn");
     warn.hidden=true;
 
@@ -159,16 +187,16 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
       warn.textContent="The shipping you charge already covers your target profit, so the item price is $0.00. Your actual net profit is shown below.";
     }
 
-    var order=item+shipIn;
-    var tx=order*TX, pay=order*PAY+PAYFIXED, ads=useAds?order*ADS:0;
-    var net=order-LISTING-tx-pay-ads-cogs-shipCost;
+    var order=item*qty+shipIn;
+    var tx=order*TX, pay=order*payRate+PAYFIXED, ads=Math.min(order*adRate,100);
+    var net=order-LISTING*qty-tx-pay-ads-cogs-shipCost;
 
     $("price").textContent=usd(item);
     $("sub").textContent="Buyer pays "+usd(order)+" including shipping";
     $("r-item").textContent=usd(item);
     $("r-shipin").textContent=usd(shipIn);
     $("r-total").textContent=usd(order);
-    $("r-list").textContent="-"+usd(LISTING);
+    $("r-list").textContent="-"+usd(LISTING*qty);
     $("r-tx").textContent="-"+usd(tx);
     $("r-pay").textContent="-"+usd(pay);
     $("r-ads").textContent="-"+usd(ads);
@@ -183,3 +211,5 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
 </script>
 </body>
 </html>
+
+Displaying index.html.
