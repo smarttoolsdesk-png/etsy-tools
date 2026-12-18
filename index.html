@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Etsy Seller Profit &amp; Fee Calculator (2026)</title>
-<meta name="description" content="Free Etsy fee calculator for 2026. Enter your price, shipping and costs to see listing, transaction, payment processing and Offsite Ads fees, plus your net profit and margin.">
+<title>Etsy Seller Profit &amp; Fee Calculator (US, UK, CA, AU, EU, IN — 2027)</title>
+<meta name="description" content="Free Etsy fee calculator for the US, UK, Canada, Australia, Europe and India. Enter your price, shipping and costs to see listing, transaction, payment processing, VAT/GST and Offsite Ads fees, plus your net profit and margin.">
 <style>
 :root{
   --bg:#eef1f4; --card:#fff; --ink:#1b2530; --muted:#5d6b7a; --line:#dde3e9; --field:#f6f8fa;
@@ -28,12 +28,18 @@ select{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media (max-width:720px){.grid{grid-template-columns:1fr}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.country{margin-bottom:18px;display:grid;grid-template-columns:1fr;gap:16px}
+.country.has-vat{grid-template-columns:1fr 1fr}
+@media (max-width:720px){.country.has-vat{grid-template-columns:1fr}}
+.country .field{margin-bottom:0}
+.country .hint{font-size:.8rem;color:var(--muted);margin-top:6px}
+[hidden]{display:none!important}
 .field{margin-bottom:16px}
 label{display:block;font-size:.9rem;font-weight:600;margin-bottom:6px}
 .money{position:relative}
 .money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
 input[type=number]{width:100%;padding:12px 14px 12px 30px;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;outline:none;transition:border-color .15s,box-shadow .15s}
-input[type=number]:focus{border-color:var(--rev);box-shadow:0 0 0 3px color-mix(in srgb,var(--rev) 22%,transparent)}
+input[type=number]:focus,select:focus{border-color:var(--rev);box-shadow:0 0 0 3px color-mix(in srgb,var(--rev) 22%,transparent);outline:none}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--field);border:1px solid var(--line);border-radius:10px;cursor:pointer}
 .toggle b{font-weight:600;font-size:.95rem}
 .toggle small{display:block;color:var(--muted);font-size:.8rem}
@@ -78,26 +84,46 @@ article li{margin-bottom:8px}
 <main class="wrap">
   <nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Fee Calculator</a><a href="pricing-calculator.html">Pricing Calculator</a></nav>
   <header>
-    <h1>Etsy Seller Profit &amp; Fee Calculator (2026)</h1>
-    <p class="sub">Enter your numbers to see exactly what Etsy takes and what you keep from each order. Uses fees for US sellers.</p>
+    <h1>Etsy Seller Profit &amp; Fee Calculator (US, UK, CA, AU, EU, IN — 2027)</h1>
+    <p class="sub">Choose your country, then enter your numbers to see exactly what Etsy takes and what you keep from each order.</p>
   </header>
+
+  <section class="panel country" id="countryPanel" aria-label="Country and currency">
+    <div class="field">
+      <label for="country">Country &amp; Currency</label>
+      <select id="country">
+        <option value="US" selected>USA (USD $)</option>
+        <option value="UK">United Kingdom (GBP £)</option>
+        <option value="CA">Canada (CAD $)</option>
+        <option value="AU">Australia (AUD $)</option>
+        <option value="EU">Europe (EUR €)</option>
+        <option value="IN">India (INR ₹)</option>
+      </select>
+      <div class="hint" id="feeHint"></div>
+    </div>
+    <div class="field" id="vatField" hidden>
+      <label for="vatEu">VAT on Etsy fees (%, optional)</label>
+      <div class="money"><input id="vatEu" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="0" style="padding-left:14px"></div>
+      <div class="hint">Enter your local VAT rate, or leave at 0 if it doesn't apply.</div>
+    </div>
+  </section>
 
   <section class="grid" aria-label="Calculator">
     <div class="panel">
-      <div class="field"><label for="price">Price per Item ($)</label>
-        <div class="money"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="30.00"></div></div>
-      <div class="field"><label for="shipIn">Shipping Charged to Buyer ($)</label>
-        <div class="money"><span>$</span><input id="shipIn" type="number" inputmode="decimal" min="0" step="0.01" placeholder="5.00"></div></div>
-      <div class="field"><label for="cogs">Cost of Goods/Materials per Item ($)</label>
-        <div class="money"><span>$</span><input id="cogs" type="number" inputmode="decimal" min="0" step="0.01" placeholder="8.00"></div></div>
-      <div class="field"><label for="shipOut">Shipping Cost Paid by Seller ($)</label>
-        <div class="money"><span>$</span><input id="shipOut" type="number" inputmode="decimal" min="0" step="0.01" placeholder="4.50"></div></div>
+      <div class="field"><label for="price">Price per Item (<span class="cs">$</span>)</label>
+        <div class="money"><span class="cs">$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="30.00"></div></div>
+      <div class="field"><label for="shipIn">Shipping Charged to Buyer (<span class="cs">$</span>)</label>
+        <div class="money"><span class="cs">$</span><input id="shipIn" type="number" inputmode="decimal" min="0" step="0.01" placeholder="5.00"></div></div>
+      <div class="field"><label for="cogs">Cost of Goods/Materials per Item (<span class="cs">$</span>)</label>
+        <div class="money"><span class="cs">$</span><input id="cogs" type="number" inputmode="decimal" min="0" step="0.01" placeholder="8.00"></div></div>
+      <div class="field"><label for="shipOut">Shipping Cost Paid by Seller (<span class="cs">$</span>)</label>
+        <div class="money"><span class="cs">$</span><input id="shipOut" type="number" inputmode="decimal" min="0" step="0.01" placeholder="4.50"></div></div>
       <div class="field"><label for="qty">Quantity in order</label>
         <div class="money"><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1" style="padding-left:14px"></div></div>
       <div class="field"><label for="tax">Sales tax rate (%, optional)</label>
         <div class="money"><input id="tax" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" style="padding-left:14px"></div></div>
-      <div class="field"><label for="ads">Offsite Ads fee (max $100 per order)</label>
-        <select id="ads"><option value="0">Not from an Offsite Ad</option><option value="0.15">15% (under $10k sales in 365 days)</option><option value="0.12">12% ($10k+ sales in 365 days)</option></select></div>
+      <div class="field"><label for="ads">Offsite Ads fee (max <span id="adsCap">$100</span> per order)</label>
+        <select id="ads"><option value="0">Not from an Offsite Ad</option><option value="0.15">15% (under $10k USD sales in 365 days)</option><option value="0.12">12% ($10k+ USD sales in 365 days)</option></select></div>
     </div>
 
     <div class="panel" aria-live="polite">
@@ -110,8 +136,9 @@ article li{margin-bottom:8px}
       <div class="row" style="--c:var(--fee)"><span class="n">Total Etsy Fees</span><span class="v" id="fees">$0.00</span></div>
       <div class="row sm" style="--c:var(--fee)"><span>Listing fee</span><span class="v" id="fList">$0.00</span></div>
       <div class="row sm" style="--c:var(--fee)"><span>Transaction fee (6.5%)</span><span class="v" id="fTrans">$0.00</span></div>
-      <div class="row sm" style="--c:var(--fee)"><span>Payment processing (3% + $0.25)</span><span class="v" id="fPay">$0.00</span></div>
+      <div class="row sm" style="--c:var(--fee)"><span id="payLbl">Payment processing (3% + $0.25)</span><span class="v" id="fPay">$0.00</span></div>
       <div class="row sm" style="--c:var(--fee)"><span>Offsite Ads</span><span class="v" id="fAds">$0.00</span></div>
+      <div class="row sm" id="vatRow" style="--c:var(--fee)" hidden><span id="vatLbl">VAT on fees</span><span class="v" id="fVat">$0.00</span></div>
       <div class="row" style="--c:var(--cost)"><span class="n">Your costs (goods + shipping)</span><span class="v" id="costs">$0.00</span></div>
       <div class="bar" id="bar" aria-hidden="true"></div>
       <div class="legend"><span style="--c:var(--cost)">Costs</span><span style="--c:var(--fee)">Etsy fees</span><span style="--c:var(--good)">Profit</span></div>
@@ -119,19 +146,19 @@ article li{margin-bottom:8px}
   </section>
 
   <article>
-    <h2>How Etsy Fees Are Calculated in 2026</h2>
-    <p>Every Etsy sale carries several separate charges, and together they take a bigger bite than many new sellers expect. For US sellers, the standard fees are a $0.20 listing fee, a 6.5% transaction fee, and payment processing of 3% plus $0.25. This Etsy fee calculator adds them up so you can see your real profit before you set a price.</p>
+    <h2>How Etsy Fees Are Calculated in 2027</h2>
+    <p>Every Etsy sale carries several separate charges, and together they take a bigger bite than many new sellers expect. The rates differ by country, so pick yours in the selector above. For US sellers, the standard fees are a $0.20 listing fee, a 6.5% transaction fee, and payment processing of 3% plus $0.25. This Etsy fee calculator adds them up so you can see your real profit before you set a price.</p>
 
     <h3>The fees, step by step</h3>
-    <p>The listing fee is charged when you publish a listing and again each time it sells. The transaction fee is 6.5% of the item price plus the shipping you charge, so offering "free shipping" doesn't avoid it; the cost simply moves into your price. Payment processing is 3% of the order total, including shipping and sales tax, plus a flat $0.25.</p>
-    <p>If a sale comes from an Etsy-run ad on Google or Meta, you also pay an Offsite Ads fee on the order total: 15%, or 12% for shops with $10,000+ in sales over 365 days, capped at $100 per order. For a $30 item with $5 shipping, the order total is $35, and the standard fees come to about $3.78 before any ad fee.</p>
+    <p>The listing fee is charged when you publish a listing and again each time it sells. The transaction fee is 6.5% of the item price plus the shipping you charge, so offering "free shipping" doesn't avoid it; the cost simply moves into your price. Payment processing is a percentage of the order total, including shipping and sales tax, plus a small flat amount that depends on your country.</p>
+    <p>In the UK, Australia, India and parts of Europe, VAT or GST is also charged on top of Etsy's fees, which raises your total cost. If a sale comes from an Etsy-run ad on Google or Meta, you also pay an Offsite Ads fee on the order total: 15%, or 12% for shops with $10,000+ USD in sales over 365 days, capped per order. For a US $30 item with $5 shipping, the order total is $35, and the standard fees come to about $3.78 before any ad fee.</p>
 
     <h3>Tips to improve your profit margin</h3>
     <ul>
-      <li><b>Price in the fees.</b> Roughly 9.5% plus $0.45 of every order goes to Etsy, so build that into your price instead of absorbing it.</li>
+      <li><b>Price in the fees.</b> Roughly 9.5% plus a small fixed amount of every order goes to Etsy, so build that into your price instead of absorbing it.</li>
       <li><b>Know your true shipping cost.</b> Use discounted Etsy shipping labels and right-sized packaging to avoid overpaying.</li>
       <li><b>Lower material costs.</b> Buy supplies in bulk and compare suppliers every few months.</li>
-      <li><b>Encourage larger orders.</b> Bundles and "buy two" offers spread the fixed $0.45 across more revenue.</li>
+      <li><b>Encourage larger orders.</b> Bundles and "buy two" offers spread the fixed fees across more revenue.</li>
       <li><b>Test the ad math.</b> Select your Offsite Ads rate to confirm a thin-margin item still earns money.</li>
       <li><b>Review monthly.</b> Retire low-margin listings and promote your best performers.</li>
     </ul>
@@ -142,9 +169,58 @@ article li{margin-bottom:8px}
 <script>
 (function(){
   var $ = function(id){return document.getElementById(id)};
-  var fmt = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+
+  // Fee rules per country. vat = VAT/GST rate applied on total Etsy fees.
+  // cap = approximate local-currency equivalent of Etsy's $100 Offsite Ads cap.
+  var RULES = {
+    US:{cur:'USD',loc:'en-US',sym:'$',list:0.20,pct:0.03,fix:0.25,vat:0,   vatName:'',    cap:100,  ph:['30.00','5.00','8.00','4.50']},
+    UK:{cur:'GBP',loc:'en-GB',sym:'£',list:0.16,pct:0.04,fix:0.20,vat:0.20,vatName:'VAT', cap:80,   ph:['25.00','4.00','6.00','3.50']},
+    CA:{cur:'CAD',loc:'en-CA',sym:'$',list:0.28,pct:0.03,fix:0.25,vat:0,   vatName:'',    cap:140,  ph:['40.00','7.00','10.00','6.00']},
+    AU:{cur:'AUD',loc:'en-AU',sym:'$',list:0.30,pct:0.03,fix:0.25,vat:0.10,vatName:'GST', cap:150,  ph:['45.00','8.00','12.00','7.00']},
+    EU:{cur:'EUR',loc:'en-IE',sym:'€',list:0.19,pct:0.04,fix:0.30,vat:null,vatName:'VAT', cap:95,   ph:['28.00','5.00','7.00','4.50']},
+    IN:{cur:'INR',loc:'en-IN',sym:'₹',list:17,  pct:0.03,fix:3,   vat:0.18,vatName:'GST', cap:8500, ph:['1500','250','400','200']}
+  };
+
+  var rule = RULES.US;
+  var fmt = new Intl.NumberFormat(rule.loc,{style:'currency',currency:rule.cur});
+
   var val = function(id){var n = parseFloat($(id).value); return isFinite(n) && n > 0 ? n : 0};
   var money = function(n){return fmt.format(Math.round(n*100)/100 + 0)};
+  var pctTxt = function(r){return (Math.round(r*10000)/100) + '%'};
+
+  function vatRate(){
+    if(rule.vat === null){ return Math.min(val('vatEu'), 100) / 100; }
+    return rule.vat;
+  }
+
+  function applyCountry(){
+    var key = $('country').value;
+    rule = RULES[key] || RULES.US;
+    fmt = new Intl.NumberFormat(rule.loc,{style:'currency',currency:rule.cur});
+
+    // Currency symbols
+    var cs = document.querySelectorAll('.cs');
+    for(var i=0;i<cs.length;i++){ cs[i].textContent = rule.sym; }
+
+    // Placeholders
+    ['price','shipIn','cogs','shipOut'].forEach(function(id,idx){ $(id).placeholder = rule.ph[idx]; });
+
+    // Labels
+    $('adsCap').textContent = fmt.format(rule.cap).replace(/\.00$/,'');
+    $('payLbl').textContent = 'Payment processing (' + pctTxt(rule.pct) + ' + ' + fmt.format(rule.fix) + ')';
+
+    var vatTxt = rule.vat === null ? 'optional VAT on fees' :
+                 rule.vat > 0 ? pctTxt(rule.vat) + ' ' + rule.vatName + ' on fees' : 'no VAT/GST on fees';
+    $('feeHint').textContent = fmt.format(rule.list) + ' listing fee · 6.5% transaction · ' +
+      pctTxt(rule.pct) + ' + ' + fmt.format(rule.fix) + ' processing · ' + vatTxt;
+
+    // EU optional VAT input
+    var isEU = rule.vat === null;
+    $('vatField').hidden = !isEU;
+    $('countryPanel').className = 'panel country' + (isEU ? ' has-vat' : '');
+
+    calc();
+  }
 
   function calc(){
     var price = val('price'), shipIn = val('shipIn'), cogs = val('cogs'), shipOut = val('shipOut');
@@ -152,11 +228,15 @@ article li{margin-bottom:8px}
     var revenue = price * qty + shipIn;
     var active = revenue > 0;
 
-    var fList  = active ? 0.20 * qty : 0;
+    var fList  = active ? rule.list * qty : 0;
     var fTrans = revenue * 0.065;
-    var fPay   = active ? revenue * (1 + tax) * 0.03 + 0.25 : 0;
-    var fAds   = Math.min(revenue * ads, 100);
-    var fees   = fList + fTrans + fPay + fAds;
+    var fPay   = active ? revenue * (1 + tax) * rule.pct + rule.fix : 0;
+    var fAds   = Math.min(revenue * ads, rule.cap);
+    var base   = fList + fTrans + fPay + fAds;
+
+    var vr     = vatRate();
+    var fVat   = base * vr;
+    var fees   = base + fVat;
     var costs  = cogs * qty + shipOut;
     var profit = revenue - fees - costs;
     var margin = revenue > 0 ? profit / revenue * 100 : 0;
@@ -170,6 +250,14 @@ article li{margin-bottom:8px}
     $('costs').textContent = money(costs);
     $('profit').textContent = money(profit);
     $('margin').textContent = margin.toFixed(1) + '%';
+
+    // VAT/GST row
+    var showVat = vr > 0;
+    $('vatRow').hidden = !showVat;
+    if(showVat){
+      $('vatLbl').textContent = (rule.vatName || 'VAT') + ' on fees (' + pctTxt(vr) + ')';
+      $('fVat').textContent = money(fVat);
+    }
 
     var cls = profit < 0 ? 'neg' : (margin < 20 ? 'mid' : 'pos');
     $('profit').className = 'big ' + cls;
@@ -186,14 +274,13 @@ article li{margin-bottom:8px}
       '<i style="width:'+p(profit)+';background:var(--good)"></i>';
   }
 
-  ['price','shipIn','cogs','shipOut','qty','tax','ads'].forEach(function(id){
+  ['price','shipIn','cogs','shipOut','qty','tax','ads','vatEu'].forEach(function(id){
     $(id).addEventListener('input', calc);
     $(id).addEventListener('change', calc);
   });
-  calc();
+  $('country').addEventListener('change', applyCountry);
+  applyCountry();
 })();
 </script>
 </body>
 </html>
-
-Displaying index.html.
