@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy Star Seller Eligibility &amp; Rating Calculator (2026-2027)</title>
+<meta name="description" content="Free Etsy Star Seller calculator for 2026-2027. Check your on-time shipping %, message response %, and average star rating, and see how many 5-star reviews you need to reach 4.8.">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<style>
+:root{
+  --bg:#eef1f4; --card:#fff; --ink:#1b2530; --muted:#5d6b7a; --line:#dde3e9; --field:#f6f8fa;
+  --rev:#2f6fdb; --fee:#d98a12; --cost:#7b8794; --good:#1a8a5a; --bad:#cf3b3b; --accent:#1b2530;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10161d; --card:#18212b; --ink:#e8edf2; --muted:#93a1b0; --line:#283441; --field:#1f2a36;
+    --rev:#6aa0ff; --fee:#f0b04a; --cost:#8795a4; --good:#4cc790; --bad:#ff7b7b; --accent:#e8edf2;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:32px 18px 64px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.01em}
+.topnav{text-align:center;padding:14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-family:sans-serif;font-size:14px}
+.topnav a{margin:0 10px;text-decoration:none;color:#0f172a;font-weight:600;white-space:nowrap;display:inline-block}
+.topnav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.sub{color:var(--muted);margin:.6rem 0 1.6rem;max-width:58ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel h2{font-size:1.1rem;margin-bottom:14px}
+.field{margin-bottom:16px}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:6px}
+input[type=number]{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;outline:none;transition:border-color .15s,box-shadow .15s}
+input[type=number]:focus{border-color:var(--rev);box-shadow:0 0 0 3px color-mix(in srgb,var(--rev) 22%,transparent)}
+.stars{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.stars .field:last-child{grid-column:span 1}
+.sep{border:0;border-top:1px solid var(--line);margin:6px 0 18px}
+.err{color:var(--bad);font-size:.82rem;margin:-8px 0 14px;min-height:0}
+
+.hero{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.hero .lbl{font-size:.9rem;color:var(--muted)}
+.hero .big{font-family:Georgia,serif;font-size:clamp(2rem,7vw,2.8rem);line-height:1.1;font-weight:700;transition:color .2s}
+.hero .why{font-size:.88rem;color:var(--muted);margin-top:6px}
+.pos{color:var(--good)} .neg{color:var(--bad)} .idle{color:var(--muted)}
+
+.metric{padding:14px 0 14px 12px;border-left:4px solid var(--c,var(--line));margin-top:10px}
+.metric.ok{--c:var(--good)} .metric.no{--c:var(--bad)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mh .n{font-weight:600}
+.pill{font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.ok .pill{color:var(--good);border-color:var(--good)}
+.no .pill{color:var(--bad);border-color:var(--bad)}
+.mv{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.track{position:relative;height:10px;border-radius:99px;background:var(--field);margin:8px 0 6px;overflow:visible}
+.track i{display:block;height:100%;border-radius:99px;background:var(--c,var(--cost));transition:width .3s}
+.track u{position:absolute;top:-4px;width:2px;height:18px;background:var(--ink);opacity:.55;text-decoration:none}
+.mt{font-size:.82rem;color:var(--muted)}
+.mt b{color:var(--ink)}
+
+.needs{margin-top:10px;padding:14px;background:var(--field);border:1px solid var(--line);border-radius:10px;font-size:.92rem}
+.needs b{font-variant-numeric:tabular-nums}
+.warn{margin-top:12px;font-size:.82rem;color:var(--muted)}
+
+article{margin-top:44px;max-width:68ch}
+article h2{font-size:1.6rem;margin-bottom:14px}
+article h3{font-size:1.2rem;margin:26px 0 8px}
+article p{margin:0 0 14px}
+article ul{padding-left:20px;margin:0 0 14px}
+article li{margin-bottom:8px}
+.note{font-size:.82rem;color:var(--muted);margin-top:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Main">
+  <a href="index.html">Fee Calculator</a> |
+  <a href="pricing-calculator.html">Pricing Calculator</a> |
+  <a href="roas-calculator.html">ROAS Ad Calculator</a> |
+  <a href="digital-calculator.html">Digital Product Calculator</a> |
+  <a href="star-seller-calculator.html" aria-current="page">Star Seller Calculator</a>
+</nav>
+
+<main class="wrap">
+  <header>
+    <h1>Etsy Star Seller Eligibility &amp; Rating Calculator (2026-2027)</h1>
+    <p class="sub">Enter your last three months of shop stats to see whether you meet the Star Seller standards and exactly how far you are from the ones you miss.</p>
+  </header>
+
+  <section class="grid" aria-label="Calculator">
+    <div class="panel">
+      <h2>Your last 3 months</h2>
+      <div class="field"><label for="orders">Total Orders (last 3 months)</label>
+        <input id="orders" type="number" inputmode="numeric" min="0" step="1" placeholder="40"></div>
+      <div class="field"><label for="ontime">On-Time Shipped Orders</label>
+        <input id="ontime" type="number" inputmode="numeric" min="0" step="1" placeholder="39"></div>
+      <div class="err" id="errShip" role="alert"></div>
+      <div class="field"><label for="msgs">Total Customer Messages</label>
+        <input id="msgs" type="number" inputmode="numeric" min="0" step="1" placeholder="25"></div>
+      <div class="field"><label for="replied">Messages Replied Within 24 Hours</label>
+        <input id="replied" type="number" inputmode="numeric" min="0" step="1" placeholder="24"></div>
+      <div class="err" id="errMsg" role="alert"></div>
+
+      <hr class="sep">
+      <div class="stars">
+        <div class="field"><label for="s5">5-star reviews</label>
+          <input id="s5" type="number" inputmode="numeric" min="0" step="1" placeholder="30"></div>
+        <div class="field"><label for="s4">4-star reviews</label>
+          <input id="s4" type="number" inputmode="numeric" min="0" step="1" placeholder="3"></div>
+        <div class="field"><label for="s3">3-star reviews</label>
+          <input id="s3" type="number" inputmode="numeric" min="0" step="1" placeholder="1"></div>
+        <div class="field"><label for="s2">2-star reviews</label>
+          <input id="s2" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+        <div class="field"><label for="s1">1-star reviews</label>
+          <input id="s1" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+      </div>
+    </div>
+
+    <div class="panel" aria-live="polite">
+      <div class="hero">
+        <div class="lbl">Star Seller status</div>
+        <div class="big idle" id="verdict">Enter your numbers</div>
+        <div class="why" id="why">Fill in your orders, messages and reviews to see your result.</div>
+      </div>
+
+      <div class="metric" id="mShip">
+        <div class="mh"><span class="n">On-time shipping</span><span class="pill" id="pShip">Waiting</span></div>
+        <div class="mv" id="vShip">&mdash;</div>
+        <div class="track"><i id="bShip" style="width:0"></i><u style="left:95%"></u></div>
+        <div class="mt">Needs <b>95%</b> or higher</div>
+        <div class="mt" id="hShip"></div>
+      </div>
+
+      <div class="metric" id="mMsg">
+        <div class="mh"><span class="n">Message response</span><span class="pill" id="pMsg">Waiting</span></div>
+        <div class="mv" id="vMsg">&mdash;</div>
+        <div class="track"><i id="bMsg" style="width:0"></i><u style="left:95%"></u></div>
+        <div class="mt">Needs <b>95%</b> or higher</div>
+        <div class="mt" id="hMsg"></div>
+      </div>
+
+      <div class="metric" id="mRate">
+        <div class="mh"><span class="n">Average star rating</span><span class="pill" id="pRate">Waiting</span></div>
+        <div class="mv" id="vRate">&mdash;</div>
+        <div class="track"><i id="bRate" style="width:0"></i><u style="left:95%"></u></div>
+        <div class="mt">Needs <b>4.8</b> or higher &middot; <span id="cntRev">0 reviews</span></div>
+      </div>
+
+      <div class="needs" id="needs" hidden></div>
+      <p class="warn">Etsy also requires at least 5 orders and $300 in item sales during the review period. This calculator checks the order count, but not your sales total.</p>
+    </div>
+  </section>
+
+  <article>
+    <h2>Etsy Star Seller Requirements for 2026-2027</h2>
+    <p>The Star Seller badge tells buyers your shop ships quickly, answers messages fast and earns great reviews. Etsy checks every shop on the 1st of each month using the previous three months of activity, so a rough few weeks can cost you the badge. This calculator shows where you stand on each standard and what it takes to close the gap.</p>
+
+    <h3>The four requirements</h3>
+    <ul>
+      <li><b>On-time shipping:</b> at least 95% of orders shipped by the ship-by date, with tracking or an Etsy label where required.</li>
+      <li><b>Message response:</b> at least 95% of first buyer messages answered within 24 hours.</li>
+      <li><b>Average rating:</b> 4.8 or higher across the reviews you earn in the period.</li>
+      <li><b>Activity:</b> at least 5 orders and $300 in sales in the three-month window.</li>
+    </ul>
+
+    <h3>How the numbers are calculated</h3>
+    <p>Shipping % is on-time orders divided by total orders. Response % is messages answered within 24 hours divided by total messages. Your average rating is the sum of all stars divided by the number of reviews. To find how many 5-star reviews you need, we solve for the number of perfect scores that lifts the average to 4.8, then round up.</p>
+
+    <h3>Tips to raise your numbers</h3>
+    <ul>
+      <li>Add one or two days to your processing time so you ship early instead of just in time.</li>
+      <li>Use saved replies and notifications so first messages never sit overnight.</li>
+      <li>Set clear expectations in photos and descriptions to prevent disappointed buyers.</li>
+      <li>Include a friendly thank-you note that invites happy customers to leave a review.</li>
+      <li>Fix problems quickly and politely before they turn into low ratings.</li>
+    </ul>
+    <p class="note">Etsy can change its Star Seller rules at any time. Confirm your official stats in Shop Manager under Star Seller. This tool provides estimates only.</p>
+  </article>
+</main>
+
+<footer style="text-align:center; padding:24px; margin-top:40px; border-top:1px solid #e5e7eb; font-size:14px; color:#6b7280;"><a href="about.html">About Us</a> | <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact Us</a></footer>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var num = function(id){var n = parseInt($(id).value, 10); return isFinite(n) && n > 0 ? n : 0};
+  var has = function(id){return $(id).value.trim() !== ''};
+  var plural = function(n, one, many){return n + ' ' + (n === 1 ? one : many)};
+
+  function setMetric(key, ok, pillText, valueText, fillPct){
+    var box = $('m' + key);
+    box.className = 'metric' + (ok === null ? '' : (ok ? ' ok' : ' no'));
+    $('p' + key).textContent = pillText;
+    $('v' + key).textContent = valueText;
+    $('b' + key).style.width = Math.max(0, Math.min(100, fillPct)) + '%';
+  }
+
+  function calc(){
+    var orders = num('orders'), ontime = num('ontime'), msgs = num('msgs'), replied = num('replied');
+    var s = [0, num('s1'), num('s2'), num('s3'), num('s4'), num('s5')];
+    var started = ['orders','ontime','msgs','replied','s1','s2','s3','s4','s5'].some(has);
+
+    // Input checks
+    $('errShip').textContent = ontime > orders ? 'On-time orders cannot be higher than total orders.' : '';
+    $('errMsg').textContent  = replied > msgs ? 'Replied messages cannot be higher than total messages.' : '';
+    var invalid = ontime > orders || replied > msgs;
+
+    var reviews = s[1] + s[2] + s[3] + s[4] + s[5];
+    var stars = s[1] + 2*s[2] + 3*s[3] + 4*s[4] + 5*s[5];
+
+    var shipOk = null, msgOk = null, rateOk = null;
+    var shipHint = '', msgHint = '';
+
+    // On-time shipping
+    if(orders > 0 && !invalid){
+      var sp = ontime / orders * 100;
+      shipOk = sp >= 95;
+      setMetric('Ship', shipOk, shipOk ? 'Met' : 'Not met', sp.toFixed(1) + '%', sp);
+      if(!shipOk){
+        var needShip = 19 * orders - 20 * ontime;
+        shipHint = 'You need <b>' + plural(needShip, 'more on-time order', 'more on-time orders') + '</b> with none late to reach 95%.';
+      } else {
+        var spare = Math.floor((ontime + 0) / 0.95 - orders + 1e-9);
+        var late = orders - ontime;
+        var maxLate = Math.floor(orders * 0.05 + 1e-9);
+        shipHint = 'You can afford <b>' + Math.max(0, maxLate - late) + '</b> more late ' + (maxLate - late === 1 ? 'order' : 'orders') + ' at this volume.';
+      }
+    } else {
+      setMetric('Ship', null, 'Waiting', '\u2014', 0);
+    }
+    $('hShip').innerHTML = shipHint;
+
+    // Message response (Etsy only counts this stat when messages were received)
+    if(msgs > 0 && !invalid){
+      var mp = replied / msgs * 100;
+      msgOk = mp >= 95;
+      setMetric('Msg', msgOk, msgOk ? 'Met' : 'Not met', mp.toFixed(1) + '%', mp);
+      if(!msgOk){
+        var needMsg = 19 * msgs - 20 * replied;
+        msgHint = 'You need <b>' + plural(needMsg, 'more reply within 24 hours', 'more replies within 24 hours') + '</b> with none missed to reach 95%.';
+      }
+    } else if(msgs === 0 && has('msgs') && !invalid){
+      msgOk = true;
+      setMetric('Msg', true, 'Not counted', 'N/A', 100);
+      msgHint = 'Etsy only counts this stat when you receive messages, so it does not block the badge.';
+    } else {
+      setMetric('Msg', null, 'Waiting', '\u2014', 0);
+    }
+    $('hMsg').innerHTML = msgHint;
+
+    // Average rating
+    var needs = $('needs');
+    needs.hidden = true;
+    $('cntRev').textContent = plural(reviews, 'review', 'reviews');
+    if(reviews > 0){
+      var avg = stars / reviews;
+      rateOk = avg >= 4.8;
+      setMetric('Rate', rateOk, rateOk ? 'Met' : 'Not met', avg.toFixed(2), (avg - 1) / 4 * 100);
+      if(!rateOk){
+        // (stars + 5x) / (reviews + x) >= 4.8  =>  x >= 24 * reviews - 5 * stars
+        var x = 24 * reviews - 5 * stars;
+        var after = (stars + 5 * x) / (reviews + x);
+        needs.innerHTML = 'You need <b>' + plural(x, 'consecutive 5-star review', 'consecutive 5-star reviews') + '</b> to lift your average from <b>' + avg.toFixed(2) + '</b> to <b>' + after.toFixed(2) + '</b>.';
+        needs.hidden = false;
+      }
+    } else {
+      setMetric('Rate', null, 'Waiting', '\u2014', 0);
+    }
+
+    // Verdict
+    var v = $('verdict'), why = $('why');
+    var ready = shipOk !== null && msgOk !== null && rateOk !== null;
+    if(!started){
+      v.className = 'big idle'; v.textContent = 'Enter your numbers';
+      why.textContent = 'Fill in your orders, messages and reviews to see your result.';
+    } else if(invalid){
+      v.className = 'big neg'; v.textContent = 'Check your inputs';
+      why.textContent = 'Fix the highlighted fields so the results are accurate.';
+    } else if(!ready){
+      v.className = 'big idle'; v.textContent = 'Almost there';
+      why.textContent = 'Complete the orders, messages and review fields to get a result.';
+    } else {
+      var missed = [];
+      if(!shipOk) missed.push('on-time shipping');
+      if(!msgOk) missed.push('message response');
+      if(!rateOk) missed.push('average rating');
+      if(missed.length === 0 && orders >= 5){
+        v.className = 'big pos'; v.textContent = 'Qualifies';
+        why.textContent = 'You meet all three performance standards and the 5-order minimum.';
+      } else if(missed.length === 0){
+        v.className = 'big neg'; v.textContent = 'Not yet';
+        why.textContent = 'Your performance is on target, but you need at least 5 orders in the period.';
+      } else {
+        v.className = 'big neg'; v.textContent = 'Not yet';
+        why.textContent = 'Below the target on: ' + missed.join(', ') + '.';
+      }
+    }
+  }
+
+  ['orders','ontime','msgs','replied','s5','s4','s3','s2','s1'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
