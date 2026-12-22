@@ -1,40 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://workers.dev</loc>
+    <loc>https://etsy-tools.smarttoolsdesk.workers.dev/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://workers.dev</loc>
+    <loc>https://etsy-tools.smarttoolsdesk.workers.dev/pricing-calculator.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://workers.dev</loc>
+    <loc>https://etsy-tools.smarttoolsdesk.workers.dev/roas-calculator.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://workers.dev</loc>
+    <loc>https://etsy-tools.smarttoolsdesk.workers.dev/digital-calculator.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://workers.dev</loc>
+    <loc>https://etsy-tools.smarttoolsdesk.workers.dev/star-seller-calculator.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://workers.dev</loc>
+    <loc>https://etsy-tools.smarttoolsdesk.workers.dev/pod-calculator.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://workers.dev</loc>
+    <loc>https://etsy-tools.smarttoolsdesk.workers.dev/about.html</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://workers.dev</loc>
+    <loc>https://etsy-tools.smarttoolsdesk.workers.dev/privacy.html</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://workers.dev</loc>
+    <loc>https://etsy-tools.smarttoolsdesk.workers.dev/contact.html</loc>
     <priority>0.5</priority>
   </url>
 </urlset>
-
